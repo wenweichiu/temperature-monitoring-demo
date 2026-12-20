@@ -28,6 +28,7 @@
   const defaults=()=>({site:{hospitalName:'示範醫院（模擬）',location:'藥局／冷鏈儲存室 A'},scenario:'mixed',channels:names.map((name,i)=>({id:i+1,name,enabled:i<6,alarmEnabled:true,smsEnabled:true,smsRepeatMinutes:15,low:i===4?-25:2,high:i===4?-15:8,offset:i===0?.15:0,contacts:clone(contacts)})),hospitals:[{id:1,name:'示範醫院（模擬）'},{id:2,name:'示範分院（模擬）'},{id:3,name:'示範醫療中心（模擬）'}],devices:{},accounts:[{username:'demo-admin',role:'admin',hospital_id:null,enabled:true}],audit:[]});
   let data=defaults(),storageAvailable=true;
   try{const saved=localStorage.getItem(KEY);if(saved){const parsed=JSON.parse(saved);if(parsed.channels?.length===8&&parsed.site&&parsed.hospitals&&parsed.accounts)data=parsed;}}catch{storageAvailable=false;}
+  data.channels=data.channels.map(c=>({lineEnabled:false,lineRepeatMinutes:15,lineTargets:[],...c}));
   let virtualMinutes=0,seq=0,lastSample=0,events=[],rows=[],latest={},schedules=new Map();
   const now=()=>Date.now()+virtualMinutes*60000;
   const iso=()=>new Date(now()).toISOString();
@@ -52,7 +53,7 @@
     if(!force&&now()-lastSample<5000)return;
     lastSample=now();
     for(const c of data.channels){
-      if(!c.enabled){for(const key of schedules.keys())if(key.startsWith(c.id+':'))schedules.delete(key);continue;}
+      if(!c.enabled){for(const key of schedules.keys())if(key.startsWith(c.id+':')||key.startsWith('line:'+c.id+':'))schedules.delete(key);continue;}
       const before=latest[c.id],r=reading(c);latest[c.id]=r;rows.push(r);
       if(before?.status!==r.status||before?.alarm!==r.alarm)event(c.id,'temperature',{name:c.name,status:r.status,temperature:r.temperature,alarm:r.alarm});
       for(const p of c.contacts){
@@ -61,6 +62,12 @@
           if(!schedules.has(key)||now()-schedules.get(key)>=c.smsRepeatMinutes*60000){event(c.id,'sms-preview',`【模擬簡訊，不會發送】${p.name}／${p.phone}：${c.name} ${r.temperature??'感測器故障'}；持續異常每 ${c.smsRepeatMinutes} 分鐘通知。`);schedules.set(key,now());}
         }else schedules.delete(key);
       }
+    }
+    for(const c of data.channels){
+      const active=c.enabled&&c.alarmEnabled&&c.lineEnabled&&latest[c.id]?.alarm;
+      const recipients=active?(c.lineTargets||[]):[];
+      for(const key of schedules.keys())if(key.startsWith('line:'+c.id+':')&&!recipients.some(p=>key==='line:'+c.id+':'+p.to))schedules.delete(key);
+      for(const p of recipients){const key='line:'+c.id+':'+p.to;if(!schedules.has(key)||now()-schedules.get(key)>=(c.lineRepeatMinutes??15)*60000){event(c.id,'line-preview',`【模擬 LINE，不會發送】${p.name}：${c.name} ${latest[c.id].temperature??'感測器故障'}；每 ${c.lineRepeatMinutes??15} 分鐘通知。`);schedules.set(key,now());}}
     }
     rows=rows.filter(r=>now()-Date.parse(r.ts)<86400000).slice(-2304);
   }
@@ -81,7 +88,10 @@
     const phones=new Set();
     for(const p of input.contacts){if(typeof p.name!=='string'||!p.name.trim()||p.name.length>60||typeof p.phone!=='string'||!/^\+?[0-9]{8,15}$/.test(p.phone)||typeof p.method!=='string'||p.method.length>120||typeof p.smsEnabled!=='boolean')throw Error('請填寫有效的中文姓名、電話與聯絡資料');if(phones.has(p.phone))throw Error('聯絡電話不可重複');phones.add(p.phone);}
     if(input.smsEnabled&&!input.contacts.some(p=>p.smsEnabled))throw Error('開啟簡訊預覽前至少啟用一位聯絡人');
-    return clone(input);
+    const lineEnabled=input.lineEnabled??false,lineTargets=input.lineTargets??[],lineRepeatMinutes=input.lineRepeatMinutes??15;
+    if(typeof lineEnabled!=='boolean'||!Number.isInteger(lineRepeatMinutes)||lineRepeatMinutes<1||lineRepeatMinutes>1440||!Array.isArray(lineTargets)||lineTargets.length>20)throw Error('LINE 開關、間隔或收件人清單格式錯誤');
+    if(lineTargets.some(p=>!p||typeof p.name!=='string'||!p.name.trim()||p.name.length>60||/[|\r\n]/.test(p.name)||typeof p.to!=='string'||! /^[UCR][0-9a-f]{32}$/.test(p.to))||new Set(lineTargets.map(p=>p.to)).size!==lineTargets.length||lineEnabled&&!lineTargets.length)throw Error('請填寫有效且不重複的 LINE 收件人名稱及 ID');
+    return clone({...input,lineEnabled,lineTargets,lineRepeatMinutes});
   }
   function piState(){sample();return {device:'demo-pi-001',site:data.site,mode:'simulation',serverTime:iso(),lastSample:new Date(lastSample).toISOString(),interval:5,recordError:null,mqtt:{configured:false,connected:false},usb:{configured:false,state:'展示未連接'},sms:{configured:false},buzzer:{configured:false,requested:Object.values(latest).some(r=>r.alarm)},queue:[],events,channels:data.channels.map(c=>({...c,reading:latest[c.id]||null}))};}
   function fleet(){
@@ -110,6 +120,12 @@
     if(!activeSession())return fail('請先以展示管理員登入',401);
     try{
       if(!remote){
+        if(/^\/api\/line\/test\/[1-8]$/.test(path)&&method==='POST'){
+          const id=Number(path.split('/').at(-1)),c=data.channels.find(c=>c.id===id);
+          if(!c?.lineTargets?.length)throw Error('請先儲存至少一位 LINE 收件人');
+          event(id,'line-test-preview',`【模擬 LINE 測試，不會發送】第一位收件人：${c.lineTargets[0].name}`);
+          return {status:202,value:{ok:true,message:'已產生 LINE 測試預覽；這是模擬網頁，不會發送真實訊息'}};
+        }
         if(path==='/api/site'){
           if(method==='PUT'){
             if(!['hospitalName','location'].every(k=>typeof b[k]==='string'&&b[k].trim()&&b[k].length<=120))throw Error('請填寫醫院名稱與放置地點（1–120 字）');
