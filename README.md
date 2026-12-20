@@ -7,7 +7,8 @@
 
 ## 展示登入
 
-帳號：`demo-admin`  
+帳號：`demo-admin`
+
 密碼：`DemoOnly-Temperature-2026`
 
 這是前端登入模擬，請勿輸入真實帳密、醫院名稱、電話或 LINE 收件人資料。
