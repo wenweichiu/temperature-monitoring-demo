@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>溫度監測｜冰箱溫度記錄系統</title><style>:root{font-family:Inter,"Noto Sans TC","Microsoft JhengHei",sans-serif;color:#24352f;background:#f5f7f5;font-synthesis:none;--green:#237b5b;--red:#d44545;--blue:#367cc3;--muted:#7a8981}*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button,a,input,select{ -webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{opacity:.55;cursor:wait}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #9cba65;outline-offset:3px}.sidebar{position:fixed;width:244px;inset:0 auto 0 0;background:#fff;border-right:1px solid #e4e9e5;padding:34px 24px;display:flex;flex-direction:column}.brand{display:flex;gap:10px;text-decoration:none;color:#1d4736;font-size:23px;font-weight:750;letter-spacing:-.8px;align-items:center}.brand-icon{background:#25684f;color:#fff;border-radius:12px;font-size:29px;width:43px;height:43px;text-align:center;line-height:43px}.brand small{display:block;font-size:10px;color:#839087;letter-spacing:1px;margin-top:4px;font-weight:500}.nav-caption{font-size:11px;color:#99a39c;letter-spacing:2px;margin:49px 0 16px 12px}.nav{display:flex;gap:13px;width:100%;background:none;border:0;text-align:left;padding:14px 13px;margin-bottom:7px;color:#748078;border-radius:8px;font-size:14px}.nav span{font-size:18px;line-height:20px;width:22px}.nav:hover{background:#f4f7f4}.nav.active{color:#2b6b4d;background:#eaf2e9;font-weight:700}.sidebar-bottom{margin-top:auto;border-top:1px solid #e9ede9;padding-top:23px;font-size:12px;color:#52695c}.sidebar-bottom #device{display:inline;font-weight:650}.sidebar-bottom small{display:block;margin:9px 0 22px;color:#99a39c;font-size:11px}.node-dot,.live-dot{display:inline-block;width:7px;height:7px;background:#6b9c5a;border-radius:50%;margin-right:7px}.login-button{border:1px solid #e3e9e2;border-radius:7px;background:#fff;color:#627166;font-size:12px;width:100%;padding:11px}main{margin-left:244px}header{height:78px;background:#fff;border-bottom:1px solid #e5eae4;display:flex;justify-content:space-between;align-items:center;padding:0 40px;font-size:12px;color:#8c978f}.breadcrumb span{margin-left:15px}.breadcrumb span:last-child{color:#42594a}.header-right{display:flex;gap:22px;align-items:center}.badge{font-size:10px;border:1px solid #d3dfc4;background:#f1f6e9;color:#587643;padding:6px 10px;border-radius:5px}.content{max-width:1500px;padding:40px;margin:auto}.page-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;gap:20px}.eyebrow{font-size:10px;font-weight:650;letter-spacing:2px;color:#73916e}h1{font-size:29px;font-weight:650;letter-spacing:-.8px;margin:12px 0}p{font-size:13px;line-height:1.8}.page-heading p{color:#89958c;margin:0}.secondary{padding:10px 16px;background:#fff;border:1px solid #dde4db;border-radius:7px;color:#53634f;font-size:12px;white-space:nowrap}.health-strip{display:flex;gap:20px;flex-wrap:wrap;background:#fff;border:1px solid #e4e9e1;border-radius:8px;padding:14px 18px;font-size:11px;color:#82907f;margin-bottom:25px}.health-item strong{font-weight:500;color:#406b48}.health-item.warn strong{color:#ad8130}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:32px}.metric{background:#fff;padding:20px 22px;border:1px solid #e4e9e1;border-radius:9px}.metric-label{font-size:11px;color:#8b978c}.metric-number{font-size:30px;line-height:1.3;letter-spacing:-1px;margin:10px 0 4px;font-weight:600}.metric-number small{font-size:11px;font-weight:400;color:#9da69c;letter-spacing:0;margin-left:7px}.metric-foot{font-size:10px;color:#9da69c}.normal{--tone:var(--green);--wash:#eff7f0}.high{--tone:var(--red);--wash:#fff1ef}.low{--tone:var(--blue);--wash:#eff6ff}.fault,.disabled{--tone:#8a938d;--wash:#f0f2ef}.metric.high .metric-number,.metric.low .metric-number,.metric.normal .metric-number{color:var(--tone)}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;gap:16px}h2{font-size:16px;font-weight:650;margin:0}.section-title h2 span{font-size:10px;font-weight:400;color:#97a08f;background:#eaf0e5;padding:4px 7px;border-radius:4px;margin-left:10px}.legend{display:flex;gap:7px;align-items:center;font-size:10px;color:#8d978b}.green-dot,.red-dot,.blue-dot,.gray-dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-left:7px}.green-dot{background:var(--green)}.red-dot{background:var(--red)}.blue-dot{background:var(--blue)}.gray-dot{background:#929a93}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.sensor-card{border:1px solid #e0e7dc;border-radius:10px;background:#fff;overflow:hidden}.card-top{padding:20px 19px 0;display:flex;justify-content:space-between;align-items:center}.channel-id{font-size:9px;color:#98a190;letter-spacing:1.1px}.status{font-size:9px;color:var(--tone);background:var(--wash);border:1px solid color-mix(in srgb,var(--tone) 15%,transparent);padding:4px 7px;border-radius:4px}.card-body{padding:14px 19px 19px}.card-name{font-size:13px;color:#5a6956;font-weight:600;margin:0 0 18px}.temperature{font-size:42px;letter-spacing:-2px;color:var(--tone);font-weight:550;white-space:nowrap;line-height:1.2}.temperature small{font-size:19px;letter-spacing:0;margin-left:5px;font-weight:400}.range{font-size:10px;color:#9aa28f;margin-top:12px}.range-bar{height:4px;background:linear-gradient(to right,#c6dcee 0 20%,#d1e5c6 20% 80%,#efd3cc 80%);border-radius:3px;margin:17px 0 12px;position:relative}.range-marker{position:absolute;top:-2px;width:3px;height:8px;background:var(--tone);border:1px solid white}.alarm-hint{font-size:9px;color:#8f9a87;display:flex;justify-content:space-between}.contact{background:#fafbf8;border-top:1px solid #edf0e7;padding:13px 19px;display:flex;gap:9px;font-size:10px;color:#8d9884;min-height:62px}.avatar{width:25px;height:25px;background:#edf1e7;color:#7b8f6b;display:grid;place-items:center;border-radius:50%;font-size:10px;flex-shrink:0}.contact strong{display:block;color:#68775f;font-size:10px;margin-bottom:4px;font-weight:500}.contact-details{overflow-wrap:anywhere}.footnote{font-size:10px;color:#99a28f;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:22px}.footnote>span:last-child{margin-left:auto}footer{display:flex;justify-content:space-between;gap:12px;color:#b0b8a9;font-size:9px;border-top:1px solid #e2e8dc;margin-top:36px;padding-top:20px}.notice{display:none;padding:12px 16px;background:#fff5de;color:#91671e;border:1px solid #ecd6a9;border-radius:7px;font-size:12px;margin-bottom:18px;line-height:1.7}.notice.visible{display:block}.panel{background:#fff;border:1px solid #e0e7dc;border-radius:10px;padding:24px}.muted{color:#879381}.small{font-size:11px}.table-wrap{overflow:auto;max-height:420px}table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:12px;text-align:left;border-bottom:1px solid #edf0e7;white-space:nowrap}th{color:#8c9785;font-weight:500}canvas{width:100%;height:300px;margin:20px 0}.event{padding:15px 0;border-bottom:1px solid #edf0e7;font-size:12px;color:#607356;overflow-wrap:anywhere}.event small{color:#929e87;display:block;margin-bottom:5px}dialog{border:1px solid #dce4d6;border-radius:14px;padding:30px;width:min(550px,calc(100% - 30px));max-height:90vh;color:#35482e;box-shadow:0 20px 100px #183b2d22}dialog::backdrop{background:#19312766;backdrop-filter:blur(3px)}.dialog-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.dialog-heading h2{margin-top:9px;font-size:22px}.icon-button{border:0;background:#f3f5ef;width:30px;height:30px;border-radius:50%;font-size:20px;color:#819075}label{display:block;font-size:12px;color:#728267;margin:13px 0}input:not([type=checkbox]),select{width:100%;background:#fcfdfb;border:1px solid #dce4d5;border-radius:6px;padding:11px;margin-top:7px;color:#31472b}input[type=checkbox]{accent-color:#397350;vertical-align:middle;margin-right:7px}select{cursor:pointer} .section-title select{width:auto;margin:0 0 0 8px;padding:7px}.primary{background:#286647;color:#fff;border:1px solid #286647;border-radius:6px;padding:12px 20px;font-size:12px}#login-form>.primary{width:100%}.error{color:#bc4545;font-size:12px;min-height:20px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.toggle-row{display:flex;justify-content:space-between;gap:10px}.calibration{background:#f4f7ef;border:1px solid #e5ebdc;border-radius:8px;padding:0 15px;margin:12px 0}.dialog-actions{display:flex;justify-content:space-between;margin-top:18px}[hidden]{display:none!important}@media(min-width:1550px){.temperature{font-size:50px}}@media(max-width:1200px){.sidebar{width:210px;padding:30px 18px}main{margin-left:210px}.content{padding:28px}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.temperature{font-size:46px}.health-strip{gap:12px}header{padding:0 28px}.metrics{gap:10px}.metric{padding:17px}.legend{flex-wrap:wrap}}@media(max-width:760px){.sidebar{position:static;width:100%;padding:16px;flex-direction:row;align-items:center;gap:14px;border-bottom:1px solid #e3e9df}.brand{font-size:18px}.brand small,.nav-caption,.sidebar-bottom small,.sidebar-bottom #device,.node-dot{display:none}.brand-icon{width:32px;height:32px;font-size:22px;line-height:32px;border-radius:8px}.sidebar nav{display:flex;gap:4px;margin-left:auto}.nav{font-size:0;margin:0;width:auto;padding:8px}.nav span{font-size:19px;width:auto}.sidebar-bottom{border:0;margin:0;padding:0}.login-button{font-size:10px;padding:8px;width:auto;white-space:nowrap}main{margin:0}header{height:53px;padding:0 20px}.header-right #clock{display:none}.content{padding:25px 18px}.page-heading{align-items:flex-start}h1{font-size:23px}.page-heading p{font-size:11px}.eyebrow{font-size:8px}.secondary{padding:9px 11px;font-size:11px}.health-strip{font-size:10px}.metrics{grid-template-columns:repeat(2,1fr);margin-bottom:25px}.metric-number{font-size:27px}.cards{gap:12px}.card-top{padding:16px 13px 0}.card-body{padding:14px 13px 16px}.temperature{font-size:37px}.contact{padding:12px 13px}.legend{font-size:9px;gap:3px}.section-title{align-items:flex-start}.section-title h2{white-space:nowrap}.section-title h2 span{display:none}.footnote>span:last-child{margin-left:0}.panel{padding:16px}footer{font-size:8px}dialog{padding:23px}.form-grid{gap:10px}.toggle-row{flex-wrap:wrap}}@media(prefers-reduced-motion:no-preference){.sensor-card{transition:border-color .2s,transform .2s}.sensor-card:hover{transform:translateY(-2px);border-color:#bdcdb2}}
+.site-settings{border:1px solid #dce4d5;border-radius:8px;padding:15px;margin:0 0 20px;background:#fafcf7}.site-settings h3{font-size:14px;margin:0}.site-settings #site-result{color:#397350;margin-bottom:0}
+.contacts-settings{border-top:1px solid #e3e9df;margin-top:20px;padding-top:20px}.contacts-settings h3{font-size:14px;margin:0}.contact-editor{padding:14px;background:#fafcf7;border:1px solid #e0e7dc;border-radius:8px;margin-bottom:12px}.contact-editor-top{display:flex;justify-content:space-between;align-items:center;font-size:12px}.remove-contact{border:0;background:transparent;color:#b74b4b;font-size:12px;padding:5px}.contact-stack{display:flex;flex-direction:column;gap:10px;width:100%}.contact-person{display:flex;gap:9px}.contact-person .contact-details{line-height:1.6}.contact-person small{display:block;color:#98a18f}.contact-editor .form-grid{grid-template-columns:1fr 1fr}
+.empty-channels{grid-column:1/-1;background:#fff;border:1px dashed #cfdac8;border-radius:10px;padding:40px 24px;text-align:center;color:#617354}.empty-channels h3{font-size:16px;margin:0 0 10px}.empty-channels p{margin:0;color:#879381}.toggle-row{flex-wrap:wrap}
+
+.demo-banner{position:fixed;inset:0 0 auto;z-index:9999;height:30px;background:#fff1cc;color:#755b20;text-align:center;font:12px/30px "Microsoft JhengHei",system-ui,sans-serif}.demo-toolbar{position:fixed;top:30px;left:0;right:0;z-index:9998;min-height:64px;background:#fff;border-bottom:1px solid #dce5d8;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;font:12px "Microsoft JhengHei",system-ui,sans-serif}.demo-toolbar a{color:#286647;text-decoration:none;font-weight:600;padding:8px}.demo-controls{display:flex;align-items:center;gap:8px}.demo-controls select{width:130px;margin:0;padding:8px}.demo-controls button{border:1px solid #d6e1d0;border-radius:6px;background:#fff;color:#355a40;padding:9px;cursor:pointer;font:inherit}#demo-hint{font-size:11px;color:#71816b;max-width:350px;line-height:1.5}body{padding-top:98px}.sidebar,body>aside{top:98px}#demo-help{border:1px solid #e1e7db;background:#f9fbf6;padding:10px 14px;font-size:12px;line-height:1.8;border-radius:8px}.demo-badge{color:#876514}dialog #demo-help{margin-bottom:16px}@media(max-width:1000px){#demo-hint{display:none}.demo-toolbar{padding:10px 12px}}@media(max-width:760px){body{padding-top:126px}.demo-toolbar{flex-wrap:wrap;min-height:96px;gap:5px;padding:8px 12px}.demo-toolbar a{padding:4px}.demo-controls{width:100%;gap:5px}.demo-controls select{flex:1}.sidebar,body>aside{top:auto}.demo-banner{font-size:10px}body>aside{position:static}.demo-controls button{font-size:11px}}
+@media(max-width:760px){.sidebar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 16px}.sidebar .brand{white-space:nowrap;font-size:18px;min-width:0}.sidebar .brand-icon{flex-shrink:0}.sidebar nav{grid-column:1/-1;grid-row:2;margin:0;justify-content:space-between;width:100%}.sidebar .sidebar-bottom{grid-column:2;grid-row:1;min-width:0}.sidebar .login-button{max-width:165px;overflow:hidden;text-overflow:ellipsis}.sidebar .nav{padding:9px 15px}}
+</style><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"></head>
+<body data-demo-page="pi"><div class="demo-banner">互動展示 · 全部為虛構資料 · 不連接真實設備、不發送簡訊</div><div class="demo-toolbar"><div><a href="./index.html">❄ 溫度監測</a><a href="./index.html">樹莓派監測</a><a href="./remote.html">200 台集中管理</a></div><span id="demo-hint">展示帳號 demo-admin／密碼 DemoOnly-Temperature-2026</span><div class="demo-controls"><select aria-label="模擬情境"><option value="mixed">綜合異常</option><option value="normal">全部正常</option><option value="high">高溫情境</option><option value="low">低溫情境</option><option value="fault">感測器故障</option></select><button type="button" id="demo-advance">快轉 15 分鐘</button><button type="button" id="demo-reset">重設展示</button></div></div>
+<aside class="sidebar"><a class="brand" href="./index.html" aria-label="溫度監測 首頁"><span class="brand-icon">❄</span><span>溫度監測<small>冷藏環境監測系統</small></span></a>
+<div class="nav-caption">工作空間</div><nav><button class="nav active" data-view="overview"><span>▦</span>即時監測</button><button class="nav" data-view="history"><span>↗</span>歷史紀錄</button><button class="nav" data-view="events"><span>◷</span>事件紀錄</button><button class="nav" id="settings-button"><span>⚙</span>通道與警報設定</button></nav>
+<div class="sidebar-bottom"><span class="node-dot"></span><div id="device">fridge-01</div><small>Raspberry Pi · 溫度記錄站</small><button id="login-button" class="login-button">管理員登入 ↗</button></div></aside>
+<main><header><div class="breadcrumb">監測工作台 <span>/</span> <span id="page-name">即時監測</span></div><div class="header-right"><span id="clock">—</span><span class="badge" id="mode">連線中</span></div></header>
+<div class="content"><div class="page-heading"><div><div class="eyebrow">TEMPERATURE MONITORING</div><h1 id="heading">每一度，都在掌握之中。</h1><p id="subtitle">即時掌握 8 路冰箱溫度，讓每一次溫度變化都有跡可循。</p></div><button class="secondary" id="export-button">↓ 匯出 CSV</button></div>
+<div id="notice" class="notice" role="status"></div>
+<div class="health-strip" id="health-strip"></div>
+<section id="overview-view"><div class="metrics" id="metrics"></div><div class="section-title"><h2>即時溫度 <span id="channel-count">8 個通道</span></h2><div class="legend"><span class="green-dot"></span>正常 <span class="red-dot"></span>高溫 <span class="blue-dot"></span>低溫 <span class="gray-dot"></span>感測器故障</div></div><div class="cards" id="cards"></div><div class="footnote"><span class="live-dot"></span><span id="last-sample">等待第一筆資料</span><span>顯示數值已套用校正；異常顏色不受警報開關影響。</span></div></section>
+<section id="history-view" hidden><div class="panel"><div class="section-title"><h2>溫度趨勢</h2><label>通道 <select id="history-channel"></select></label></div><p class="muted">最近 288 筆記錄 · 斷線與感測器故障保留為空缺</p><canvas id="chart" height="300" aria-label="溫度歷史趨勢圖" role="img"></canvas><div class="table-wrap"><table><thead><tr><th>時間（本機時區）</th><th>原始值 °C</th><th>校正後 °C</th><th>狀態</th></tr></thead><tbody id="history-rows"></tbody></table></div></div></section>
+<section id="events-view" hidden><div class="panel"><h2>最近事件</h2><p class="muted">警報、恢復、設定修改與管理員帳號異動</p><div id="events"></div></div></section>
+<footer><span>溫度監測 / 冰箱溫度記錄系統</span><span>本機優先記錄 · 網路恢復自動補傳</span></footer></div></main>
+<dialog id="login-dialog"><p id="demo-help">展示帳號：<strong>demo-admin</strong><br>展示密碼：<strong>DemoOnly-Temperature-2026</strong><br>登入僅模擬管理員操作，並非真正的身分驗證；請勿輸入真實帳密、電話或醫院資料。</p><form id="login-form"><div class="dialog-heading"><div><div class="eyebrow">ADMIN ACCESS</div><h2>管理員登入</h2></div><button type="button" class="icon-button close-dialog" aria-label="關閉登入視窗">×</button></div><p class="muted">登入後可調整溫度校正、警報及異常聯絡人。</p><label>帳號<input name="username" autocomplete="username" required maxlength="32"></label><label>密碼<input name="password" type="password" autocomplete="current-password" required maxlength="256"></label><p id="login-error" class="error" role="alert"></p><button class="primary" type="submit">登入管理控制台 →</button><p class="muted small">本頁是純瀏覽器展示，不會建立或修改正式環境帳號。</p></form></dialog>
+<dialog id="settings-dialog"><form id="settings-form"><div class="dialog-heading"><div><div class="eyebrow">CHANNEL CONFIGURATION</div><h2>通道、校正與警報</h2></div><button type="button" class="icon-button close-dialog" aria-label="關閉設定視窗">×</button></div><section class="site-settings"><h3>醫院與放置地點</h3><div class="form-grid"><label>醫院名稱<input name="hospitalName" maxlength="120" required></label><label>放置地點<input name="location" maxlength="120" required placeholder="例如：藥局／冷藏室 A"></label></div><button type="button" id="save-site" class="secondary">儲存醫院與地點</button><p id="site-result" class="small" role="status"></p></section><label>選擇通道<select id="settings-channel"></select></label><label>通道名稱<input name="name" required maxlength="60"></label><div class="toggle-row"><label><input type="checkbox" name="enabled">啟用溫針（記錄並顯示於前端）</label><label><input type="checkbox" name="alarmEnabled">啟用異常警報</label></div><div class="form-grid"><label>溫度下限 °C<input name="low" type="number" step="0.01" min="-200" max="850" required></label><label>溫度上限 °C<input name="high" type="number" step="0.01" min="-200" max="850" required></label></div><div class="calibration"><label>校正偏移量 °C<input name="offset" type="number" step="0.001" min="-20" max="20" required></label><p class="muted small">校正後溫度 = 原始值 + 偏移量。請使用可追溯的參考溫度計，在溫度穩定後比較；此版本提供單點偏移校正。</p></div><section class="contacts-settings"><div class="section-title"><h3>異常聯絡人</h3><button type="button" id="add-contact" class="secondary">＋ 新增聯絡人</button></div><p class="muted small">每路最多 20 位，可分別設定姓名、電話、備註與是否接收簡訊。</p><div id="contact-editors"></div><label class="check-label"><input name="smsEnabled" type="checkbox">啟用此通道的簡訊通知</label><label>異常持續時，每隔幾分鐘通知一次？<input name="smsRepeatMinutes" type="number" min="1" max="1440" step="1" required value="15"></label><p class="muted small">首次偵測異常立即通知；之後依設定間隔逐一通知啟用簡訊的聯絡人。各人自上次傳送成功起計時；恢復正常、停用通道或關閉警報／簡訊後停止通知。需完成 SIM 模組設定，實際時間受取樣頻率、待傳佇列與電信服務影響。</p></section><p id="settings-error" class="error" role="alert"></p><div class="dialog-actions"><button type="button" id="logout-button" class="secondary">登出</button><button type="submit" class="primary">儲存設定</button></div></form></dialog>
+<script>/* Browser-only demonstration: no backend, telemetry or external service connections. */
+(()=>{
+  'use strict';
+  const KEY='temperature-monitoring-web-demo-v1',AUTH=KEY+'-session';
+  const clone=v=>JSON.parse(JSON.stringify(v));
+  const contacts=[{name:'王小明（示範）',phone:'0000000000',method:'藥局值班／虛構電話',smsEnabled:true},{name:'林怡君（示範）',phone:'0000000001',method:'設備維護／虛構電話',smsEnabled:true}];
+  const names=['疫苗冷藏櫃 A','藥品冷藏櫃 B','試劑冷藏櫃 C','檢體冷藏櫃 D','低溫冷凍櫃 E','備援冷藏櫃 F','選配溫針 G','選配溫針 H'];
+  const defaults=()=>({site:{hospitalName:'示範醫院（模擬）',location:'藥局／冷鏈儲存室 A'},scenario:'mixed',channels:names.map((name,i)=>({id:i+1,name,enabled:i<6,alarmEnabled:true,smsEnabled:true,smsRepeatMinutes:15,low:i===4?-25:2,high:i===4?-15:8,offset:i===0?.15:0,contacts:clone(contacts)})),hospitals:[{id:1,name:'示範醫院（模擬）'},{id:2,name:'示範分院（模擬）'},{id:3,name:'示範醫療中心（模擬）'}],devices:{},accounts:[{username:'demo-admin',role:'admin',hospital_id:null,enabled:true}],audit:[]});
+  let data=defaults(),storageAvailable=true;
+  try{const saved=localStorage.getItem(KEY);if(saved){const parsed=JSON.parse(saved);if(parsed.channels?.length===8&&parsed.site&&parsed.hospitals&&parsed.accounts)data=parsed;}}catch{storageAvailable=false;}
+  let virtualMinutes=0,seq=0,lastSample=0,events=[],rows=[],latest={},schedules=new Map();
+  const now=()=>Date.now()+virtualMinutes*60000;
+  const iso=()=>new Date(now()).toISOString();
+  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data));}catch{storageAvailable=false;}};
+  const activeSession=()=>{try{return Number(sessionStorage.getItem(AUTH))>Date.now();}catch{return memorySession;}};
+  let memorySession=false;
+  function signIn(value){memorySession=value;try{value?sessionStorage.setItem(AUTH,String(Date.now()+1800000)):sessionStorage.removeItem(AUTH);}catch{}}
+  function event(channel,kind,detail){events.unshift({id:++seq,ts:iso(),channel,kind,detail:typeof detail==='string'?detail:JSON.stringify(detail)});events.length=Math.min(events.length,120);}
+  const classify=(v,c)=>v===null?'fault':v>c.high?'high':v<c.low?'low':'normal';
+  function rawValue(c,historic=0){
+    let value=c.id===5?-20.2:4.2+(c.id%4)*.17+Math.sin(historic||Date.now()/45000)*.12;
+    if(data.scenario==='mixed'||data.scenario==='high'){if(c.id===2)value=9.6;}
+    if(data.scenario==='mixed'||data.scenario==='low'){if(c.id===3)value=1.1;}
+    if((data.scenario==='mixed'||data.scenario==='fault')&&c.id===6)return null;
+    return Math.round(value*100)/100;
+  }
+  function reading(c,ts=iso(),value=rawValue(c)){
+    const temperature=value===null?null:Math.round((value+c.offset)*1000)/1000,status=classify(temperature,c);
+    return {id:++seq,channel:c.id,ts,raw:value,temperature,offset:c.offset,status,alarm:c.alarmEnabled&&status!=='normal',error:value===null?'模擬感測器斷線':null};
+  }
+  function sample(force=false){
+    if(!force&&now()-lastSample<5000)return;
+    lastSample=now();
+    for(const c of data.channels){
+      if(!c.enabled){for(const key of schedules.keys())if(key.startsWith(c.id+':'))schedules.delete(key);continue;}
+      const before=latest[c.id],r=reading(c);latest[c.id]=r;rows.push(r);
+      if(before?.status!==r.status||before?.alarm!==r.alarm)event(c.id,'temperature',{name:c.name,status:r.status,temperature:r.temperature,alarm:r.alarm});
+      for(const p of c.contacts){
+        const key=c.id+':'+p.phone;
+        if(r.alarm&&c.smsEnabled&&p.smsEnabled){
+          if(!schedules.has(key)||now()-schedules.get(key)>=c.smsRepeatMinutes*60000){event(c.id,'sms-preview',`【模擬簡訊，不會發送】${p.name}／${p.phone}：${c.name} ${r.temperature??'感測器故障'}；持續異常每 ${c.smsRepeatMinutes} 分鐘通知。`);schedules.set(key,now());}
+        }else schedules.delete(key);
+      }
+    }
+    rows=rows.filter(r=>now()-Date.parse(r.ts)<86400000).slice(-2304);
+  }
+  function seed(){
+    rows=[];latest={};events=[];schedules.clear();lastSample=0;
+    for(let i=0;i<144;i++)for(const c of data.channels.filter(c=>c.enabled)){
+      const v=c.id===6?null:c.id===5?-20+Math.sin(i/10)*.8:4.3+Math.sin(i/9)*1.3+(i>112&&i<130?4.5:0);
+      rows.push(reading(c,new Date(now()-(144-i)*300000).toISOString(),v===null?null:Math.round(v*100)/100));
+    }
+    sample(true);
+  }
+  function validate(input){
+    if(typeof input.name!=='string'||!input.name.trim()||input.name.length>60)throw Error('通道名稱須為 1–60 字');
+    if(![input.low,input.high,input.offset].every(Number.isFinite)||input.low>=input.high||input.low< -200||input.high>850||Math.abs(input.offset)>20)throw Error('上下限須有效且下限小於上限；偏移量限 ±20°C');
+    if(!['enabled','alarmEnabled','smsEnabled'].every(k=>typeof input[k]==='boolean'))throw Error('開關格式錯誤');
+    if(!Number.isInteger(input.smsRepeatMinutes)||input.smsRepeatMinutes<1||input.smsRepeatMinutes>1440)throw Error('通知間隔須為 1–1440 分鐘');
+    if(!Array.isArray(input.contacts)||input.contacts.length>20)throw Error('每路最多 20 位聯絡人');
+    const phones=new Set();
+    for(const p of input.contacts){if(typeof p.name!=='string'||!p.name.trim()||p.name.length>60||typeof p.phone!=='string'||!/^\+?[0-9]{8,15}$/.test(p.phone)||typeof p.method!=='string'||p.method.length>120||typeof p.smsEnabled!=='boolean')throw Error('請填寫有效的中文姓名、電話與聯絡資料');if(phones.has(p.phone))throw Error('聯絡電話不可重複');phones.add(p.phone);}
+    if(input.smsEnabled&&!input.contacts.some(p=>p.smsEnabled))throw Error('開啟簡訊預覽前至少啟用一位聯絡人');
+    return clone(input);
+  }
+  function piState(){sample();return {device:'demo-pi-001',site:data.site,mode:'simulation',serverTime:iso(),lastSample:new Date(lastSample).toISOString(),interval:5,recordError:null,mqtt:{configured:false,connected:false},usb:{configured:false,state:'展示未連接'},sms:{configured:false},buzzer:{configured:false,requested:Object.values(latest).some(r=>r.alarm)},queue:[],events,channels:data.channels.map(c=>({...c,reading:latest[c.id]||null}))};}
+  function fleet(){
+    sample();const devices=[];
+    for(let i=1;i<=200;i++){
+      const id='demo-pi-'+String(i).padStart(3,'0'),hospital=i<=100?1:i<=160?2:3,channels=i===1?data.channels:defaults().channels;
+      const reads=i===1?latest:Object.fromEntries(channels.filter(c=>c.enabled).map(c=>[c.id,{...reading(c,iso(),c.id===5?-20.1:4.5),alarm:false}]));
+      devices.push({id,hospital_id:hospital,location:i===1?data.site.location:'藥局／冷藏站 '+String(i).padStart(3,'0'),enabled:true,last_seen:new Date(i>196?Date.now()-3600000:now()).toISOString(),channels,latest:reads,...data.devices[id]});
+    }
+    for(const [id,d] of Object.entries(data.devices))if(!devices.some(x=>x.id===id))devices.push({id,channels:[],latest:{},last_seen:null,...d});
+    return devices.map(d=>({...d,hospital_name:data.hospitals.find(h=>h.id===d.hospital_id)?.name||'示範醫院'}));
+  }
+  const fail=(message,status=400)=>({status,value:{error:message}});
+  async function request(url,options={}){
+    const u=new URL(url,location.href),path=u.pathname.replace(/^\/[A-Za-z]:(?=\/api\/)/,''),method=options.method||'GET';let b={};
+    try{b=options.body?JSON.parse(options.body):{};}catch{return fail('JSON 格式錯誤');}
+    const remote=document.body.dataset.demoPage==='remote';
+    if(path==='/api/login'&&method==='POST'){
+      if(b.username!=='demo-admin'||b.password!=='DemoOnly-Temperature-2026')return fail('展示帳號 demo-admin／密碼 DemoOnly-Temperature-2026',401);
+      signIn(true);return {status:200,value:{authenticated:true,username:'demo-admin',csrf:'browser-demo-only'}};
+    }
+    if(path==='/api/session')return remote?(activeSession()?{status:200,value:{username:'demo-admin',role:'admin',hospital_id:null}}:fail('請先登入',401)):{status:200,value:{authenticated:activeSession(),username:'demo-admin',csrf:'browser-demo-only'}};
+    if(path==='/api/logout'){signIn(false);return {status:200,value:{ok:true}};}
+    if(!remote&&path==='/api/state')return {status:200,value:clone(piState())};
+    if(!remote&&path==='/api/history')return {status:200,value:clone(rows.filter(r=>r.channel===Number(u.searchParams.get('channel'))).slice(-288))};
+    if(!activeSession())return fail('請先以展示管理員登入',401);
+    try{
+      if(!remote){
+        if(path==='/api/site'){
+          if(method==='PUT'){
+            if(!['hospitalName','location'].every(k=>typeof b[k]==='string'&&b[k].trim()&&b[k].length<=120))throw Error('請填寫醫院名稱與放置地點（1–120 字）');
+            const before=clone(data.site);data.site={hospitalName:b.hospitalName.trim(),location:b.location.trim()};data.hospitals[0].name=data.site.hospitalName;event(null,'site',{username:'demo-admin',before,after:data.site});save();
+          }
+          return {status:200,value:clone(data.site)};
+        }
+        if(path==='/api/config')return {status:200,value:clone(data.channels)};
+        const match=path.match(/^\/api\/config\/([1-8])$/);
+        if(match&&method==='PUT'){
+          const id=Number(match[1]),before=clone(data.channels[id-1]),c={id,...validate(b)};data.channels[id-1]=c;
+          for(const key of schedules.keys())if(key.startsWith(id+':'))schedules.delete(key);
+          event(id,'config',{username:'demo-admin',before,after:c});save();sample(true);return {status:200,value:clone(c)};
+        }
+      }else{
+        if(path==='/api/state')return {status:200,value:clone({hospitals:data.hospitals,devices:fleet(),admin:true,now:iso()})};
+        if(path==='/api/history'){
+          const from=Date.parse(u.searchParams.get('from')),to=Date.parse(u.searchParams.get('to')),channel=Number(u.searchParams.get('channel')),device=u.searchParams.get('device');
+          if(!Number.isFinite(from)||!Number.isFinite(to)||from>=to||to-from>366*86400000)throw Error('每次查詢請選擇有效且不超過 366 天的日期範圍');
+          const found=rows.filter(r=>r.channel===channel&&Date.parse(r.ts)>=from&&Date.parse(r.ts)<to).slice(-500);
+          return {status:200,value:{rows:found.map(r=>({sample_time:r.ts,device_id:device,channel,raw_temperature:r.raw,temperature:r.temperature,calibration_offset:r.offset,status:r.status,alarm:r.alarm,source_epoch:'00000000-0000-4000-8000-000000000001',record_id:String(r.id)})),next:null}};
+        }
+        if(path==='/api/accounts'&&method==='GET')return {status:200,value:clone(data.accounts)};
+        if(path==='/api/audit')return {status:200,value:clone(data.audit)};
+        if(method==='POST'){
+          if(path==='/api/hospitals'){
+            if(typeof b.name!=='string'||!b.name.trim()||b.name.length>120)throw Error('醫院名稱須為 1–120 字');
+            data.hospitals.push({id:Math.max(...data.hospitals.map(h=>h.id))+1,name:b.name.trim()});
+          }else if(path==='/api/devices'){
+            if(!/^[\w-]{1,60}$/.test(b.id)||!data.hospitals.some(h=>h.id===b.hospitalId)||typeof b.location!=='string'||!b.location.trim()||b.location.length>120)throw Error('請填寫有效設備 ID、醫院與放置地點');
+            const old=fleet().find(d=>d.id===b.id);if(old&&old.hospital_id!==b.hospitalId)throw Error('設備不可跨院搬移，請使用新 ID');
+            data.devices[b.id]={hospital_id:b.hospitalId,location:b.location.trim(),enabled:!!b.enabled};
+          }else if(path==='/api/accounts'){
+            if(!/^[\w-]{3,32}$/.test(b.username)||b.username==='demo-admin'||!['admin','viewer'].includes(b.role)||!(b.hospitalId===null||data.hospitals.some(h=>h.id===b.hospitalId)))throw Error('請使用有效且非 demo-admin 的示範帳號');
+            const record={username:b.username,role:b.role,hospital_id:b.hospitalId,enabled:!!b.enabled};data.accounts=data.accounts.filter(a=>a.username!==b.username);data.accounts.push(record);
+          }else return fail('展示功能不存在',404);
+          // Passwords entered into the account example are deliberately never stored.
+          const detail=clone(b);delete detail.password;data.audit.unshift({id:++seq,ts:iso(),username:'demo-admin',action:path,detail});data.audit.length=Math.min(100,data.audit.length);save();return {status:200,value:{ok:true}};
+        }
+      }
+      return fail('展示功能不存在',404);
+    }catch(e){return fail(e.message);}
+  }
+  function downloadCsv(){
+    const cell=v=>'"'+String(typeof v==='string'&&/^[=+@\-\t\r]/.test(v)?"'"+v:v??'').replaceAll('"','""')+'"';
+    const text='\ufeff時間,通道,原始溫度,校正後溫度,偏移,狀態,模擬警報\r\n'+rows.map(r=>[r.ts,r.channel,r.raw,r.temperature,r.offset,r.status,r.alarm?'是':'否'].map(cell).join(',')).join('\r\n');
+    const url=URL.createObjectURL(new Blob([text],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='temperature-demo.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  }
+  window.fetch=async(url,options)=>{
+    const result=await request(String(url),options);return new Response(JSON.stringify(result.value),{status:result.status,headers:{'Content-Type':'application/json; charset=utf-8'}});
+  };
+  window.TemperatureWebDemo={request,downloadCsv,isAdmin:activeSession};
+  seed();
+  const toolbar=document.querySelector('.demo-toolbar'),scenario=toolbar.querySelector('select');scenario.value=data.scenario;
+  scenario.onchange=()=>{data.scenario=scenario.value;save();sample(true);window.refresh?.();};
+  document.querySelector('#demo-advance').onclick=()=>{virtualMinutes+=15;sample(true);document.querySelector('#demo-hint').textContent=`模擬時間已快轉 ${virtualMinutes} 分鐘；可至「事件紀錄」查看模擬簡訊。`;window.refresh?.();};
+  document.querySelector('#demo-reset').onclick=()=>{data=defaults();virtualMinutes=0;save();signIn(false);location.reload();};
+  if(!storageAvailable)document.querySelector('#demo-hint').textContent='此瀏覽器未開放儲存空間；本次操作只保留在記憶體。';
+})();
+</script><script>const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const labels={normal:'正常',high:'高溫異常',low:'低溫異常',fault:'感測器故障',disabled:'已停用'};
+let state=null,session={authenticated:false},configs=[],view='overview',busy=false,historyBusy=false;
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const time=t=>t?new Date(t).toLocaleString('zh-TW',{hour12:false}):'—';
+async function api(path,options={}) {
+  const res=await fetch(path,{...options,headers:{'Content-Type':'application/json','X-Requested-With':'ColdWatch',...(session.csrf?{'X-CSRF-Token':session.csrf}:{}),...options.headers}});
+  const data=await res.json();if(!res.ok){if(res.status===401){session={authenticated:false};updateLogin();$('#settings-dialog').close();}throw Error(data.error||'操作失敗');}return data;
+}
+function updateLogin(){$('#login-button').textContent=session.authenticated?`${session.username} · 管理設定`:'管理員登入 ↗';}
+function notice(messages){$('#notice').textContent=messages.join('　｜　');$('#notice').classList.toggle('visible',messages.length>0);}
+function render() {
+  if(!state)return;
+  const stale=!state.lastSample||Date.now()-Date.parse(state.lastSample)>Math.max(state.interval*3000,20000);
+  const notes=[];
+  if(state.mode==='simulation')notes.push('模擬模式：數值為測試資料，尚未連接實體 PT100');
+  if(stale)notes.push('資料未更新，請檢查記錄服務與感測器');
+  if(state.recordError)notes.push('本機記錄失敗：'+state.recordError);
+  if(state.sms.error)notes.push('簡訊：'+state.sms.error);
+  if(state.buzzer.error)notes.push('蜂鳴器：'+state.buzzer.error);
+  notice(notes);
+  $('#mode').textContent=state.mode==='simulation'?'模擬模式':'實體 PT100';$('#device').textContent=state.device;
+  $('#clock').textContent=time(state.serverTime);
+  $('#subtitle').textContent=`${state.site.hospitalName}　／　放置地點：${state.site.location}`;
+  const queue=state.queue.reduce((n,r)=>n+r.count,0);
+  const health=[['本機記錄',state.recordError?'寫入失敗':stale?'資料逾時':'持續記錄',!!state.recordError||stale],['MQTT',state.mqtt.connected?'已連線':state.mqtt.configured?'等待連線':'尚未設定',!state.mqtt.connected],['USB 備份',state.usb.state,!!state.usb.error||!state.usb.configured],['SIM 簡訊',state.sms.configured?(state.sms.error?'傳送異常':'已設定・待接機驗證'):'尚未設定',!state.sms.configured||!!state.sms.error],['蜂鳴器',state.buzzer.configured?(state.buzzer.error?'設備異常':state.buzzer.requested?'警報啟動':'已設定'):'尚未設定',!state.buzzer.configured||!!state.buzzer.error],['待傳送',`${queue} 筆`,queue>0]];
+  $('#health-strip').innerHTML=health.map(([name,text,warn])=>`<span class="health-item ${warn?'warn':''}" title="${esc(name==='MQTT'?state.mqtt.error:name==='USB 備份'?state.usb.error:'')}">${name} <strong>● ${esc(text)}</strong></span>`).join('');
+  const active=state.channels.filter(c=>c.enabled),count=s=>active.filter(c=>c.reading?.status===s).length;
+  $('#metrics').innerHTML=[['啟用監測通道',active.length,'/ 8','支援最多 8 支 PT100 溫針',''],['正常溫度',count('normal'),'通道','目前落在設定的溫度範圍','normal'],['高溫異常',count('high'),'通道','高於設定溫度上限','high'],['低溫異常',count('low'),'通道',`${count('fault')} 路感測器故障`,'low']].map(([title,n,unit,foot,kind])=>`<div class="metric ${kind}"><div class="metric-label">${title}</div><div class="metric-number">${n}<small>${unit}</small></div><div class="metric-foot">${foot}</div></div>`).join('');
+  $('#channel-count').textContent=`${active.length} 個通道`;
+  $('#cards').innerHTML=active.length?active.map(c=>{
+    const r=c.reading,s=r?.status||'fault',temp=Number.isFinite(r?.temperature)?r.temperature.toFixed(1):'—';
+    const position=Number.isFinite(r?.temperature)?Math.min(98,Math.max(1,20+(r.temperature-c.low)/(c.high-c.low)*60)):50;
+    const contactHtml=c.contacts.length?c.contacts.map(p=>`<div class="contact-person"><span class="avatar">${esc(p.name.slice(0,1))}</span><div class="contact-details"><strong>${esc(p.name)}</strong>${esc(p.phone)}${p.method?`<small>${esc(p.method)}</small>`:''}</div></div>`).join(''):'<span>尚未設定異常聯絡人</span>';
+    return `<article class="sensor-card ${s}"><div class="card-top"><span class="channel-id">PT100 / CH ${String(c.id).padStart(2,'0')}</span><span class="status">${labels[s]}</span></div><div class="card-body"><h3 class="card-name">${esc(c.name)}</h3><div class="temperature">${temp}<small>°C</small></div><div class="range">允許範圍 ${esc(c.low)} — ${esc(c.high)} °C</div><div class="range-bar"><span class="range-marker" data-position="${position}"></span></div><div class="alarm-hint"><span>${c.alarmEnabled?'◉ 警報開啟':'○ 警報關閉'}</span><span>${c.enabled?(stale?'資料逾時':'每 '+state.interval+' 秒記錄'):'停止記錄'}</span></div></div><div class="contact"><div class="contact-stack">${contactHtml}</div></div></article>`;
+  }).join(''):'<div class="empty-channels"><h3>目前沒有啟用的溫針</h3><p>請以管理員登入「通道與警報設定」，啟用要監測的溫針。</p></div>';
+  $$('.range-marker').forEach(el=>{el.style.left=el.dataset.position+'%';});
+  $('#last-sample').textContent='最後記錄 '+time(state.lastSample);
+  $('#events').innerHTML=state.events.length?state.events.map(e=>{
+    let description=e.detail;
+    try{const d=JSON.parse(e.detail);description=e.kind==='site'?`${d.username} 更新站點：${d.after.hospitalName} · ${d.after.location}`:e.kind==='config'?`${d.username} 更新通道設定（偏移量 ${d.before.offset} → ${d.after.offset}°C）`:`${d.name} · ${labels[d.status]||d.status} · ${d.temperature??'—'}°C · ${d.alarm?'警報啟用':'未觸發警報'}`;}catch{}
+    return `<div class="event"><small>${time(e.ts)} · ${e.channel?'CH '+e.channel:'系統'} · ${esc(e.kind)}</small>${esc(description)}</div>`;
+  }).join(''):'<p class="muted">尚無事件</p>';
+  for(const [selector,channels] of [['#history-channel',active],['#settings-channel',state.channels]]) {
+    const select=$(selector),previous=select.value;
+    const html=channels.length?channels.map(c=>`<option value="${c.id}">CH ${c.id} · ${esc(c.name)}${!c.enabled?'（已停用）':''}</option>`).join(''):'<option value="">尚無啟用溫針</option>';
+    if(select.dataset.options!==html){select.innerHTML=html;select.dataset.options=html;if(channels.some(c=>String(c.id)===previous))select.value=previous;}
+    select.disabled=channels.length===0;
+  }
+}
+async function refresh(){if(busy)return;busy=true;try{state=await api('/api/state');render();if(view==='history')await history();}catch(e){notice(['無法連線至記錄主機；顯示資料可能已過期。'+e.message]);}finally{busy=false;}}
+async function changeView(next){view=next;for(const v of ['overview','history','events'])$('#'+v+'-view').hidden=v!==next;$$('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===next));const names={overview:'即時監測',history:'歷史紀錄',events:'事件紀錄'};$('#page-name').textContent=names[next];$('#heading').textContent={overview:'每一度，都在掌握之中。',history:'每一次變化，都有紀錄。',events:'異常與操作，有跡可循。'}[next];if(next==='history')await history();}
+async function history(){if(historyBusy)return;historyBusy=true;try{
+  const channel=$('#history-channel').value;
+  const rows=channel?await api('/api/history?channel='+channel):[];
+  if(channel!==$('#history-channel').value)return;
+  $('#history-rows').innerHTML=rows.slice().reverse().map(r=>`<tr><td>${time(r.ts)}</td><td>${r.raw??'—'}</td><td>${r.temperature??'—'}</td><td>${labels[r.status]}</td></tr>`).join('');
+  const canvas=$('#chart'),width=canvas.clientWidth||600,height=300,dpr=window.devicePixelRatio||1;
+  canvas.width=width*dpr;canvas.height=height*dpr;const ctx=canvas.getContext('2d');ctx.scale(dpr,dpr);
+  const values=rows.map(r=>r.temperature).filter(Number.isFinite),min=values.length?Math.min(...values)-1:0,max=values.length?Math.max(...values)+1:10;
+  ctx.font='11px sans-serif';for(let i=0;i<=4;i++){const y=24+i*59;ctx.strokeStyle='#e8ede3';ctx.beginPath();ctx.moveTo(45,y);ctx.lineTo(width-15,y);ctx.stroke();ctx.fillStyle='#929e88';ctx.fillText((max-(max-min)*i/4).toFixed(1)+'°',0,y+4);}
+  ctx.strokeStyle='#387b56';ctx.lineWidth=2;ctx.beginPath();let previous=false;
+  rows.forEach((r,i)=>{if(!Number.isFinite(r.temperature)){previous=false;return;}const x=45+i/Math.max(1,rows.length-1)*(width-65),y=24+(max-r.temperature)/(max-min)*236;previous?ctx.lineTo(x,y):ctx.moveTo(x,y);previous=true;});ctx.stroke();
+  if(!values.length){ctx.fillStyle='#929e88';ctx.fillText('尚無可繪製的有效溫度資料',65,150);}
+  if(rows.length){ctx.fillStyle='#929e88';ctx.fillText(new Date(rows[0].ts).toLocaleTimeString('zh-TW'),45,289);ctx.textAlign='right';ctx.fillText(new Date(rows.at(-1).ts).toLocaleTimeString('zh-TW'),width-15,289);}
+}catch(e){notice([e.message]);}finally{historyBusy=false;}}
+async function openSettings(){try{session=await api('/api/session');updateLogin();if(!session.authenticated){$('#login-dialog').showModal();return;}configs=await api('/api/config');const site=await api('/api/site');$('#settings-form').elements.namedItem('hospitalName').value=site.hospitalName;$('#settings-form').elements.namedItem('location').value=site.location;$('#site-result').textContent='';fillSettings();$('#settings-dialog').showModal();}catch(e){notice([e.message]);}}
+function fillSettings(){const c=configs.find(c=>c.id===Number($('#settings-channel').value||1));if(!c)return;for(const key of ['name','low','high','offset','enabled','alarmEnabled','smsEnabled','smsRepeatMinutes']){const input=$('#settings-form').elements.namedItem(key);if(input.type==='checkbox')input.checked=c[key];else input.value=c[key];}renderContactEditors(c.contacts);$('#settings-error').textContent='';}
+function collectContacts(){return $$('.contact-editor').map(row=>({name:row.querySelector('[data-field="name"]').value,phone:row.querySelector('[data-field="phone"]').value,method:row.querySelector('[data-field="method"]').value,smsEnabled:row.querySelector('[data-field="smsEnabled"]').checked}));}
+function renderContactEditors(contacts){$('#contact-editors').innerHTML=contacts.map((p,i)=>`<div class="contact-editor"><div class="contact-editor-top"><strong>聯絡人 ${i+1}</strong><button type="button" class="remove-contact" data-index="${i}" aria-label="移除聯絡人 ${i+1}">移除</button></div><div class="form-grid"><label>中文姓名<input data-field="name" value="${esc(p.name)}" required maxlength="60"></label><label>聯絡人電話<input data-field="phone" value="${esc(p.phone)}" type="tel" required maxlength="16" placeholder="+886912345678"></label></div><label>聯絡備註<input data-field="method" value="${esc(p.method)}" maxlength="120" placeholder="例如：藥局值班人員"></label><label><input data-field="smsEnabled" type="checkbox" ${p.smsEnabled?'checked':''}>此聯絡人接收簡訊</label></div>`).join('');$('#add-contact').disabled=contacts.length>=20;}
+$$('[data-view]').forEach(b=>b.onclick=()=>changeView(b.dataset.view));
+$('#settings-button').onclick=openSettings;$('#login-button').onclick=openSettings;
+$$('.close-dialog').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('#history-channel').onchange=history;$('#settings-channel').onchange=fillSettings;
+$('#add-contact').onclick=()=>{const contacts=collectContacts();if(contacts.length<20){contacts.push({name:'',phone:'',method:'',smsEnabled:true});renderContactEditors(contacts);$$('.contact-editor').at(-1).querySelector('input').focus();}};
+$('#contact-editors').onclick=e=>{const button=e.target.closest('.remove-contact');if(!button)return;const contacts=collectContacts();contacts.splice(Number(button.dataset.index),1);renderContactEditors(contacts);};
+$('#save-site').onclick=async()=>{const button=$('#save-site'),form=$('#settings-form');button.disabled=true;try{await api('/api/site',{method:'PUT',body:JSON.stringify({hospitalName:form.elements.namedItem('hospitalName').value,location:form.elements.namedItem('location').value})});$('#site-result').textContent='醫院名稱與放置地點已儲存';await refresh();}catch(e){$('#site-result').textContent=e.message;}finally{button.disabled=false;}};
+$('#login-form').onsubmit=async e=>{e.preventDefault();const button=e.submitter;button.disabled=true;try{session=await api('/api/login',{method:'POST',body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});e.target.reset();$('#login-error').textContent='';$('#login-dialog').close();updateLogin();await openSettings();}catch(err){$('#login-error').textContent=err.message;}finally{button.disabled=false;}};
+$('#settings-form').onsubmit=async e=>{e.preventDefault();const form=e.target,body={contacts:collectContacts()};for(const key of ['name','low','high','offset','enabled','alarmEnabled','smsEnabled','smsRepeatMinutes']){const input=form.elements.namedItem(key);body[key]=input.type==='checkbox'?input.checked:input.type==='number'?Number(input.value):input.value;}const id=Number($('#settings-channel').value);e.submitter.disabled=true;try{await api('/api/config/'+id,{method:'PUT',body:JSON.stringify(body)});configs=await api('/api/config');$('#settings-dialog').close();await refresh();}catch(err){$('#settings-error').textContent=err.message;}finally{e.submitter.disabled=false;}};
+$('#logout-button').onclick=async()=>{try{await api('/api/logout',{method:'POST',body:'{}'});session={authenticated:false};updateLogin();$('#settings-dialog').close();}catch(e){$('#settings-error').textContent=e.message;}};
+$('#export-button').onclick=async()=>{try{session=await api('/api/session');updateLogin();if(!session.authenticated){$('#login-dialog').showModal();return;}window.location.assign('/api/export');}catch(e){notice([e.message]);}};
+api('/api/session').then(s=>{session=s;updateLogin();}).catch(()=>{});refresh();setInterval(refresh,3000);
+window.addEventListener('resize',()=>{if(view==='history')history();});
+
+$('#export-button').onclick=()=>{if(!TemperatureWebDemo.isAdmin()){openSettings();return;}TemperatureWebDemo.downloadCsv();};</script></body></html>
