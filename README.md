@@ -2,8 +2,8 @@
 
 本頁只提供瀏覽器互動展示，不提供安裝包、SHA256 校驗檔、軟體安裝步驟或操作手冊下載。正式專案維持私人；公開展示不包含正式後端、金鑰、資料庫或真實醫院資料。
 
-- [開啟樹莓派溫度監測 Demo](https://wenweichiu.github.io/temperature-monitoring-demo/)
-- [開啟 200 台設備集中管理 Demo](https://wenweichiu.github.io/temperature-monitoring-demo/remote.html)
+- [最新版：樹莓派溫度監測 Demo](https://wenweichiu.github.io/temperature-monitoring-demo/)
+- [最新版：200 台設備集中管理 Demo](https://wenweichiu.github.io/temperature-monitoring-demo/remote.html)
 
 ## 展示登入
 
@@ -17,11 +17,15 @@
 
 ### 一鍵示範
 
-開啟 [樹莓派 Demo 首頁](https://wenweichiu.github.io/temperature-monitoring-demo/)，按綠色的「一鍵示範 LINE 通知」即可，不需要先登入或輸入資料。
+1. 開啟 [最新版樹莓派 Demo 首頁](https://wenweichiu.github.io/temperature-monitoring-demo/)，按綠色的「一鍵示範 LINE 通知」。不需登入，也不用自行輸入收件人。
+2. 系統自動帶入虛構群組、切換 CH2 高溫情境並開啟「事件紀錄」。找到標示 **`line-preview`**、內容含 **「模擬 LINE，不會發送」** 的事件，便是通知預覽。
+3. 按上方 **「快轉 15 分鐘」**，查看持續高溫後新增的 `line-preview` 事件，觀察模擬重送。
+4. 再按一次 **「一鍵示範 LINE 通知」**，會立即產生另一則預覽；不必等待重送間隔。
+5. 按 **「重設展示」** 恢復預設設定。
 
 按鈕會自動將 CH2 設為啟用溫針／警報／LINE、正常範圍 2–8°C、校正偏移 0°C、重送間隔 15 分鐘，帶入虛構的「示範值班群組」，切換高溫情境，並開啟事件紀錄顯示 LINE 通知預覽。它只修改本瀏覽器的 CH2 示範設定，其他通道設定保留；不會授予展示管理員登入狀態。
 
-可按「快轉 15 分鐘」觀察持續異常的重送預覽；再次按「一鍵示範 LINE 通知」也會重新產生一則預覽。「重設展示」可恢復預設。全程沒有 LINE 權杖、不連接 LINE、不發送實際訊息。
+展示帳密用於手動管理設定；一鍵示範本身不需登入。所有操作都只在瀏覽器模擬，不需 LINE 權杖、不連接 LINE、不發送實際訊息，且不提供安裝包或手冊下載。
 
 ### 手動操作
 
