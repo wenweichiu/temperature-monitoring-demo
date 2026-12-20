@@ -4,6 +4,8 @@
 .demo-banner{position:fixed;inset:0 0 auto;z-index:9999;height:30px;background:#fff1cc;color:#755b20;text-align:center;font:12px/30px "Microsoft JhengHei",system-ui,sans-serif}.demo-toolbar{position:fixed;top:30px;left:0;right:0;z-index:9998;min-height:64px;background:#fff;border-bottom:1px solid #dce5d8;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 24px;font:12px "Microsoft JhengHei",system-ui,sans-serif}.demo-toolbar a{color:#286647;text-decoration:none;font-weight:600;padding:8px}.demo-controls{display:flex;align-items:center;gap:8px}.demo-controls select{width:130px;margin:0;padding:8px}.demo-controls button{border:1px solid #d6e1d0;border-radius:6px;background:#fff;color:#355a40;padding:9px;cursor:pointer;font:inherit}#demo-hint{font-size:11px;color:#71816b;max-width:350px;line-height:1.5}body{padding-top:98px}.sidebar,body>aside{top:98px}#demo-help{border:1px solid #e1e7db;background:#f9fbf6;padding:10px 14px;font-size:12px;line-height:1.8;border-radius:8px}.demo-badge{color:#876514}dialog #demo-help{margin-bottom:16px}@media(max-width:1000px){#demo-hint{display:none}.demo-toolbar{padding:10px 12px}}@media(max-width:760px){body{padding-top:126px}.demo-toolbar{flex-wrap:wrap;min-height:96px;gap:5px;padding:8px 12px}.demo-toolbar a{padding:4px}.demo-controls{width:100%;gap:5px}.demo-controls select{flex:1}.sidebar,body>aside{top:auto}.demo-banner{font-size:10px}body>aside{position:static}.demo-controls button{font-size:11px}}
 @media(max-width:760px){.sidebar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px 16px}.sidebar .brand{white-space:nowrap;font-size:18px;min-width:0}.sidebar .brand-icon{flex-shrink:0}.sidebar nav{grid-column:1/-1;grid-row:2;margin:0;justify-content:space-between;width:100%}.sidebar .sidebar-bottom{grid-column:2;grid-row:1;min-width:0}.sidebar .login-button{max-width:165px;overflow:hidden;text-overflow:ellipsis}.sidebar .nav{padding:9px 15px}}
 .demo-quickstart{background:#edf5ed;border:1px solid #d6e5d2;border-radius:9px;padding:15px 18px;margin:0 0 24px;color:#365b43;font-size:12px;line-height:1.7;overflow-wrap:anywhere}.demo-quickstart strong{font-size:14px}.demo-quickstart p{margin:5px 0}.demo-quickstart code{font-family:ui-monospace,monospace;white-space:normal}.demo-quickstart-actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:10px}.demo-quickstart-actions button{font:inherit;border:1px solid #c6d9c1;border-radius:6px;padding:7px 10px;background:#fff;color:#285e40}.demo-quickstart-actions a{color:#285e40;text-underline-offset:3px}
+.demo-quickstart-actions .demo-primary{background:#237b5b;color:#fff;border-color:#237b5b;font-weight:700}.demo-quickstart #demo-line-status{font-weight:600}
+body[data-demo-page="pi"] #events-view{scroll-margin-top:110px}@media(max-width:760px){body[data-demo-page="pi"] #events-view{scroll-margin-top:145px}}
 </style><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'"></head>
 <body data-demo-page="remote"><div class="demo-banner">互動展示 · 全部為虛構資料 · 不連接真實設備、不發送簡訊</div><div class="demo-toolbar"><div><a href="./index.html">❄ 溫度監測</a><a href="./index.html">樹莓派監測</a><a href="./remote.html">200 台集中管理</a></div><span id="demo-hint">展示帳號 demo-admin／密碼 DemoOnly-Temperature-2026</span><div class="demo-controls"><select aria-label="模擬情境"><option value="mixed">綜合異常</option><option value="normal">全部正常</option><option value="high">高溫情境</option><option value="low">低溫情境</option><option value="fault">感測器故障</option></select><button type="button" id="demo-advance">快轉 15 分鐘</button><button type="button" id="demo-reset">重設展示</button></div></div><aside><h1>溫度監測</h1><p>遠端集中管理</p><nav><button data-tab="overview">設備總覽</button><button data-tab="history">原始紀錄</button><button data-tab="management" id="manage-nav" hidden>系統管理</button></nav><p id="identity"></p><button id="logout" hidden>登出</button></aside>
 <main><header><span>醫院冷藏設備監測</span><span id="clock"></span></header><div class="content"><p id="message" role="status" aria-live="polite"></p>
@@ -170,6 +172,17 @@
       return fail('展示功能不存在',404);
     }catch(e){return fail(e.message);}
   }
+  function runLineDemo(){
+    if(document.body.dataset.demoPage!=='pi')return;
+    const c=data.channels.find(c=>c.id===2);
+    Object.assign(c,{enabled:true,alarmEnabled:true,low:2,high:8,offset:0,lineEnabled:true,lineRepeatMinutes:15,lineTargets:[{name:'示範值班群組',to:'C00000000000000000000000000000000'}]});
+    data.scenario='high';scenario.value='high';
+    // Each explicit demo click produces one new preview, even if CH2 was already in alarm.
+    for(const key of schedules.keys())if(key.startsWith('line:2:'))schedules.delete(key);
+    save();event(2,'line-demo','【一鍵示範，不會實際發送】CH2 已套用虛構群組、高溫情境及 15 分鐘 LINE 預覽間隔。');
+    sample(true);
+    document.querySelector('#demo-hint').textContent='LINE 一鍵示範完成：CH2 高溫，已產生虛構群組通知預覽；不會實際發送。';
+  }
   function downloadCsv(){
     const cell=v=>'"'+String(typeof v==='string'&&/^[=+@\-\t\r]/.test(v)?"'"+v:v??'').replaceAll('"','""')+'"';
     const text='\ufeff時間,通道,原始溫度,校正後溫度,偏移,狀態,模擬警報\r\n'+rows.map(r=>[r.ts,r.channel,r.raw,r.temperature,r.offset,r.status,r.alarm?'是':'否'].map(cell).join(',')).join('\r\n');
@@ -178,7 +191,7 @@
   window.fetch=async(url,options)=>{
     const result=await request(String(url),options);return new Response(JSON.stringify(result.value),{status:result.status,headers:{'Content-Type':'application/json; charset=utf-8'}});
   };
-  window.TemperatureWebDemo={request,downloadCsv,isAdmin:activeSession};
+  window.TemperatureWebDemo={request,downloadCsv,isAdmin:activeSession,runLineDemo};
   seed();
   const toolbar=document.querySelector('.demo-toolbar'),scenario=toolbar.querySelector('select');scenario.value=data.scenario;
   scenario.onchange=()=>{data.scenario=scenario.value;save();sample(true);window.refresh?.();};
